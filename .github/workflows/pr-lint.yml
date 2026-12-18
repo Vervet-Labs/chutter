@@ -1,0 +1,47 @@
+name: PR conventions
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  conventions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR title (Conventional Commits)
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(feat|fix|docs|refactor|test|chore|ci|perf|build|revert)(\([a-z0-9._-]+\))?!?: .{3,}$'
+          if [[ ! "$TITLE" =~ $re ]]; then
+            echo "::error::PR title must follow Conventional Commits, e.g. 'feat(parser): support modules' (got: $TITLE)"
+            exit 1
+          fi
+      - name: Check branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          re='^((feat|fix|docs|refactor|test|chore|ci|perf|build|revert)/[0-9]+-[a-z0-9-]+|release-please--.+|dependabot/.+)$'
+          if [[ ! "$BRANCH" =~ $re ]]; then
+            echo "::error::Branch must be <type>/<issue>-<slug>, e.g. feat/42-terraform-parser (got: $BRANCH)"
+            exit 1
+          fi
+      - name: Check no AI attribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.pull_request.body }}
+          COMMITS_URL: ${{ github.event.pull_request.commits_url }}
+        run: |
+          re='co-authored-by:.*(claude|anthropic|gemini|copilot|openai|chatgpt|cursor)|generated with .*(claude|gemini|copilot)'
+          if printf '%s\n' "$BODY" | grep -qiE "$re"; then
+            echo "::error::PR description contains an AI attribution. Commits and PRs are authored by people only."
+            exit 1
+          fi
+          if gh api --paginate "$COMMITS_URL" --jq '.[].commit.message' | grep -qiE "$re"; then
+            echo "::error::A commit in this PR contains an AI attribution (Co-Authored-By / Generated with). Remove it and force-push the branch."
+            exit 1
+          fi
