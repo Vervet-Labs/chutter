@@ -1,0 +1,38 @@
+name: Supply chain
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ["pyproject.toml", ".github/workflows/supply-chain.yml"]
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: vulnerabilities and licenses
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install audit tools
+        run: pip install pip-audit pip-licenses
+      - name: Known vulnerabilities in dependencies
+        run: pip-audit .
+      - name: Install runtime dependencies in an isolated environment
+        run: |
+          python -m venv /tmp/runtime
+          /tmp/runtime/bin/pip install .
+      - name: Dependency licenses are compatible
+        run: |
+          pip-licenses --python /tmp/runtime/bin/python --partial-match \
+            --allow-only "MIT;Apache;BSD;ISC;PSF;Python Software Foundation;MPL-2.0;Mozilla Public License 2.0" \
+            --ignore-packages chutter pip
