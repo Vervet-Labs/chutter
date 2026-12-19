@@ -17,6 +17,9 @@ pip install -e ".[dev]"
 pre-commit install
 ```
 
+`pre-commit install` refuses to run when `core.hooksPath` is set, as in the core team setup.
+Skip it in that case: the team hooks already run pre-commit on every commit.
+
 ## Everyday commands
 
 | Task | Command |
