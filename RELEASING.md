@@ -11,6 +11,8 @@ The release pull request is opened by a bot, so CI does not start on it by itsel
 
 Chutter stays on `0.0.x` until the [v0.1 milestone](https://github.com/Vervet-Labs/chutter/milestone/1) is done: `feat` and `fix` commits both bump the patch number.
 
+The `v0.0.0` tag on the first commit is the starting point of these bumps. Do not delete it: without a previous release, release-please would propose `0.1.0` for a Python project.
+
 To release a chosen version, such as `0.1.0` when its milestone is complete, add this footer to a commit merged to `main`:
 
 ```text
