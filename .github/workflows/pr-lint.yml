@@ -71,6 +71,18 @@ jobs:
           done < <(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/commits" --jq '.[].sha')
           exit $fail
 
+      - name: Every human commit is signed off (DCO)
+        run: |
+          fail=0
+          while IFS=$'\t' read -r sha login email; do
+            case "$login" in *\[bot\]) continue ;; esac
+            msg=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha" --jq .commit.message)
+            if ! printf '%s\n' "$msg" | grep -i '^signed-off-by: ' | grep -qiF "<$email>"; then
+              echo "::error::Commit ${sha:0:7} has no 'Signed-off-by' matching its author <$email>. Use 'git commit -s' (see DCO)."; fail=1
+            fi
+          done < <(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/commits" --jq '.[] | [.sha, (.author.login // ""), .commit.author.email] | @tsv')
+          exit $fail
+
       - name: Bot PRs skip the human checks below
         id: bot
         run: |
