@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/chutter-horizontal.svg" alt="Chutter" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/chutter-horizontal-dark.svg">
+    <img src="assets/chutter-horizontal.svg" alt="Chutter" width="360">
+  </picture>
 </p>
 
 <p align="center">
