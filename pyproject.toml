@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chutter"
+version = "0.0.0"
+description = "Shift-left attack-path analysis for cloud infrastructure"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Vervet Labs" }]
+requires-python = ">=3.12"
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Intended Audience :: Developers",
+  "Topic :: Security",
+  "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=6", "ruff>=0.14"]
+
+[project.scripts]
+chutter = "chutter.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Vervet-Labs/chutter"
+Issues = "https://github.com/Vervet-Labs/chutter/issues"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --cov=chutter --cov-report=term-missing"
+testpaths = ["tests"]
