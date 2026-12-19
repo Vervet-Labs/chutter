@@ -1,0 +1,19 @@
+# Area labels applied from changed paths (actions/labeler). Extend as modules appear.
+area:cli:
+  - changed-files:
+      - any-glob-to-any-file: ["src/chutter/cli.py", "src/chutter/__main__.py"]
+area:terraform:
+  - changed-files:
+      - any-glob-to-any-file: ["src/chutter/**/terraform/**", "src/chutter/**/*terraform*", "tests/**/terraform/**"]
+area:kubernetes:
+  - changed-files:
+      - any-glob-to-any-file: ["src/chutter/**/kubernetes/**", "src/chutter/**/*k8s*", "tests/**/kubernetes/**"]
+area:graph:
+  - changed-files:
+      - any-glob-to-any-file: ["src/chutter/**/graph/**", "src/chutter/**/*graph*"]
+area:ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**"]
+area:docs:
+  - changed-files:
+      - any-glob-to-any-file: ["**/*.md", "assets/**"]
