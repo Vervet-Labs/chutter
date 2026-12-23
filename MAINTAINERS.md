@@ -6,7 +6,7 @@ The people responsible for the direction and maintenance of Chutter. All of them
 | --- |
 | [@mchahb](https://github.com/mchahb) |
 | [@achillllllllle](https://github.com/achillllllllle) |
-| [@AlexTrouve](https://github.com/AlexTrouve) |
+| [@AcofAlex](https://github.com/AcofAlex) |
 | [@Eden567Ma](https://github.com/Eden567Ma) |
 
 ## Emeritus maintainers
