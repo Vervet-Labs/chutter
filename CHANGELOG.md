@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.2](https://github.com/Vervet-Labs/chutter/compare/v0.0.1...v0.0.2) (2026-12-24)
+
+
+### Documentation
+
+* update a maintainer's GitHub handle ([9767953](https://github.com/Vervet-Labs/chutter/commit/9767953d3d835468591a18ce55e7372fe79106be))
+
 ## [0.0.1](https://github.com/Vervet-Labs/chutter/compare/v0.0.0...v0.0.1) (2026-12-19)
 
 
